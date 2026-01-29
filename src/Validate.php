@@ -243,6 +243,16 @@ class Validate {
      * @return bool
      */
     public static function checkRequired($value, $rule=[]){
+        return !is_null($value) && $value !== '' && (!is_array($value) || !empty($value));
+    }
+
+    /**
+     * 检测必填【严格模式】
+     * @param mixed $value
+     * @param mixed $rule
+     * @return bool
+     */
+    static function checkRequiredStrict($value, $rule=[]){
         return !is_null($value) && $value !== '' && !empty($value);
     }
 
